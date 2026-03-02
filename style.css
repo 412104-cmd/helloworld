@@ -1,0 +1,90 @@
+:root {
+    --blood-red: #8b0000;
+    --void-black: #050505;
+    --text-color: #d1d1d1;
+}
+
+body {
+    background-color: var(--void-black);
+    /* 加上一種老舊電視的掃描線感 */
+    background-image: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                      linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 2px, 3px 100%;
+    color: var(--text-color);
+    overflow: hidden;
+}
+
+/* 恐怖卡片 */
+.horror-card {
+    background: rgba(20, 0, 0, 0.8);
+    border: 2px solid var(--blood-red);
+    box-shadow: 0 0 20px var(--blood-red), inset 0 0 10px #000;
+    padding: 3rem;
+    border-radius: 5px; /* 捨棄圓角，改用生硬的直角 */
+    text-align: center;
+    position: relative;
+}
+
+/* 故障文字動畫 */
+@keyframes glitch {
+    0% { text-shadow: 2px 0 red, -2px 0 blue; }
+    20% { text-shadow: -2px 0 red, 2px 0 blue; transform: translate(2px, -2px); }
+    100% { text-shadow: 2px 0 red, -2px 0 blue; }
+}
+
+h1 {
+    font-family: 'Courier New', monospace;
+    font-size: 4rem;
+    color: var(--blood-red);
+    animation: glitch 0.2s infinite;
+    text-transform: uppercase;
+}
+
+/* 畫面隨機閃爍 */
+.scare-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: white;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.flash-active {
+    animation: flash 0.1s;
+}
+
+@keyframes flash {
+    0% { opacity: 0.1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 0; }
+}
+/* 讓按鈕可以自由移動 */
+#action-btn {
+    position: relative; /* JS 會動態修改這個 */
+    transition: all 0.15s ease;
+    z-index: 10;
+}
+
+/* 隱藏驚嚇層：隨機出現的黑影 */
+#jumpscare-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: url('https://w0.peakpx.com/wallpaper/424/67/HD-wallpaper-dark-face-black-scary.jpg'); /* 這裡可換成任何詭異圖片 */
+    background-size: cover;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 999;
+    filter: grayscale(1) contrast(2);
+}
+
+/* 畫面強烈震動動畫 */
+@keyframes intense-shake {
+    0% { transform: translate(0,0); }
+    25% { transform: translate(-10px, 10px); }
+    50% { transform: translate(10px, -10px); }
+    75% { transform: translate(-10px, -10px); }
+    100% { transform: translate(0,0); }
+}
+.intense-shake { animation: intense-shake 0.1s infinite; }
